@@ -68,6 +68,8 @@ Wählen Sie Ihre bevorzugte Sprache für die vollständige Dokumentation. Jede S
 6. **macOS Liquid Glass Design**: Hochwertige native macOS-Oberfläche im dunklen und hellen Modus mit individuellen Akzentfarben, Tooltips und Tastatur-Shortcuts.
 7. **Autonomes Update-System**: Schnelle Ein-Klick-Aktualisierung über Git (`tools/update.sh` bzw. In-App-Update-Button), kompatibel mit dem SternenMeister-Standard.
 
+8. **96 Formeln auf macOS und Android**: Inklusive der neuen Bereiche **Eiformen & Ovoide** (Hügelschäffer-Profil, Narushin-Formeln) und **Strömung & Wirbel** (Rankine-Wirbeltrichter) – auf beiden Plattformen mit demselben Katalog, Umstellen nach jeder Variable und numerischem Lösungsweg, wo eine Variable mehrfach vorkommt.
+
 ## 🚀 Installation & Build
 
 ### Voraussetzungen

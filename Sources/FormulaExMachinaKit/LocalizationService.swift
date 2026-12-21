@@ -7233,6 +7233,12 @@ public struct LocalizationService: Sendable {
         case "Finanzderivate & Risiko":
             if languageCode == "zh" { return "金融衍生工具与定价模型" }
             return "Financial Derivatives & Risk"
+        case "Eiformen & Ovoide":
+            if languageCode == "zh" { return "蛋形与卵形线" }
+            return "Egg Shapes & Ovoids"
+        case "Strömung & Wirbel":
+            if languageCode == "zh" { return "流动与涡旋" }
+            return "Flow & Vortices"
         default:
             return rawName
         }
@@ -7288,6 +7294,21 @@ public struct LocalizationService: Sendable {
         case .temperature:
             if languageCode == "zh" { return "温度" }
             return "Temperature"
+        case .area:
+            if languageCode == "zh" { return "面积" }
+            return "Area"
+        case .volume:
+            if languageCode == "zh" { return "体积" }
+            return "Volume"
+        case .density:
+            if languageCode == "zh" { return "密度" }
+            return "Density"
+        case .circulation:
+            if languageCode == "zh" { return "环量" }
+            return "Circulation"
+        case .flowRate:
+            if languageCode == "zh" { return "体积流量" }
+            return "Volume Flow Rate"
         case .dimensionless:
             if languageCode == "zh" { return "无量纲 / 纯数值" }
             return "Dimensionless / Number"
@@ -7535,6 +7556,42 @@ public struct LocalizationService: Sendable {
         case "fin_annuity_rate":
             if languageCode == "zh" { return "等额本息年金贷款摊还率" }
             return "Annuity Loan Amortization"
+        case "math_egg_shape_index":
+            return "Egg Shape Index"
+        case "math_egg_profile_huegelschaeffer":
+            return "Egg Profile (Hügelschäffer Ovoid)"
+        case "math_egg_volume_ellipsoid":
+            return "Egg Volume (Ellipsoid of Revolution)"
+        case "math_egg_volume_narushin":
+            return "Egg Volume (Narushin, Empirical)"
+        case "math_egg_surface_narushin":
+            return "Egg Surface Area (Narushin, Empirical)"
+        case "math_egg_surface_spheroid":
+            return "Egg Surface Area (Prolate Spheroid)"
+        case "math_egg_eccentricity":
+            return "Egg Eccentricity"
+        case "math_egg_mass":
+            return "Egg Mass from Volume and Density"
+        case "phys_vortex_circulation":
+            return "Vortex Circulation"
+        case "phys_vortex_velocity_free":
+            return "Vortex Funnel: Outer Velocity (Free Vortex)"
+        case "phys_vortex_velocity_core":
+            return "Vortex Funnel: Core Velocity (Rankine)"
+        case "phys_vortex_vmax":
+            return "Vortex Funnel: Maximum Velocity at Core Edge"
+        case "phys_vortex_profile":
+            return "Vortex Funnel: Surface Profile"
+        case "phys_vortex_depth":
+            return "Vortex Funnel: Depth at the Centre"
+        case "phys_vortex_pressure_drop":
+            return "Vortex Funnel: Pressure Drop at the Centre"
+        case "phys_vortex_torricelli":
+            return "Outflow Velocity (Torricelli)"
+        case "phys_vortex_flow_rate":
+            return "Volume Flow Rate through an Opening"
+        case "phys_vortex_funnel_volume":
+            return "Vortex Funnel: Funnel Volume (Cone Approximation)"
         default:
             return defaultName
         }
@@ -7570,6 +7627,42 @@ public struct LocalizationService: Sendable {
         case "bio_kin_michaelis_menten":
             if languageCode == "zh" { return "描述酶催化底物生成产物时初速度随底物浓度变化的经典双曲线模型。" }
             return "Classic kinetic model for enzyme-catalyzed reactions as a function of substrate concentration."
+        case "math_egg_shape_index":
+            return "Ratio of maximum egg breadth B to egg length L in percent. Typical hen eggs are about 74 to 78 %."
+        case "math_egg_profile_huegelschaeffer":
+            return "Half breadth y of the egg at position x along its long axis. w shifts the widest point away from the centre; w = 0 gives an ellipse."
+        case "math_egg_volume_ellipsoid":
+            return "Volume of the egg as a prolate ellipsoid of revolution with length L and maximum breadth B."
+        case "math_egg_volume_narushin":
+            return "Narushin's empirical egg volume formula (2005) for hen eggs, with L and B in millimetres and V in cubic millimetres."
+        case "math_egg_surface_narushin":
+            return "Narushin's empirical eggshell surface area (2005), with L and B in millimetres and S in square millimetres."
+        case "math_egg_surface_spheroid":
+            return "Surface area of the egg as a prolate spheroid with semi-axes a = L/2 and b = B/2 and eccentricity e."
+        case "math_egg_eccentricity":
+            return "Numerical eccentricity of the egg shape from breadth B and length L."
+        case "math_egg_mass":
+            return "Egg mass from its volume and mean density. Hen eggs have a density of about 1.03 to 1.09 g/cm³."
+        case "phys_vortex_circulation":
+            return "Circulation Gamma of a vortex from radius r and tangential velocity v; it measures the strength of the vortex funnel."
+        case "phys_vortex_velocity_free":
+            return "Tangential velocity outside the vortex core, falling off inversely with radius r."
+        case "phys_vortex_velocity_core":
+            return "Inside the Rankine vortex core the fluid rotates like a solid body; velocity grows linearly with radius."
+        case "phys_vortex_vmax":
+            return "Highest tangential velocity of the vortex funnel, reached at the core radius rc."
+        case "phys_vortex_profile":
+            return "Depression h of the free surface below the far level at distance r from the vortex axis, outside the core."
+        case "phys_vortex_depth":
+            return "Total depth of the Rankine vortex funnel below the far level; doubling the speed quadruples the depth."
+        case "phys_vortex_pressure_drop":
+            return "Pressure difference between the far field and the vortex axis in a Rankine vortex."
+        case "phys_vortex_torricelli":
+            return "Velocity of liquid flowing out of an opening at depth h below the surface."
+        case "phys_vortex_flow_rate":
+            return "Volume flow rate Q from opening area A and flow velocity v."
+        case "phys_vortex_funnel_volume":
+            return "Volume of the air funnel approximated as a cone with surface radius R and depth H."
         default:
             return defaultDesc
         }

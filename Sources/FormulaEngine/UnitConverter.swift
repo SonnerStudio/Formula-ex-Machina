@@ -14,6 +14,11 @@ public enum UnitCategory: String, Sendable, CaseIterable {
     case electricCurrent = "Elektrische Stromstärke"
     case electricResistance = "Elektrischer Widerstand"
     case temperature = "Temperatur"
+    case area = "Fläche"
+    case volume = "Volumen"
+    case density = "Dichte"
+    case circulation = "Zirkulation"
+    case flowRate = "Volumenstrom"
     case dimensionless = "Dimensionslos / Zahl"
 }
 
@@ -118,6 +123,35 @@ public struct UnitConverter: Sendable {
         list.append(UnitDefinition(symbol: "K", name: "Kelvin", category: .temperature, factorToSI: 1.0, offsetToSI: 0.0))
         list.append(UnitDefinition(symbol: "°C", name: "Grad Celsius", category: .temperature, factorToSI: 1.0, offsetToSI: 273.15))
         list.append(UnitDefinition(symbol: "°F", name: "Grad Fahrenheit", category: .temperature, factorToSI: 5.0 / 9.0, offsetToSI: 273.15 - 32.0 * (5.0 / 9.0)))
+
+        // Fläche (SI: m²)
+        list.append(UnitDefinition(symbol: "m²", name: "Quadratmeter", category: .area, factorToSI: 1.0))
+        list.append(UnitDefinition(symbol: "cm²", name: "Quadratzentimeter", category: .area, factorToSI: 0.0001))
+        list.append(UnitDefinition(symbol: "mm²", name: "Quadratmillimeter", category: .area, factorToSI: 0.000001))
+        list.append(UnitDefinition(symbol: "km²", name: "Quadratkilometer", category: .area, factorToSI: 1000000.0))
+        list.append(UnitDefinition(symbol: "ha", name: "Hektar", category: .area, factorToSI: 10000.0))
+
+        // Volumen (SI: m³)
+        list.append(UnitDefinition(symbol: "m³", name: "Kubikmeter", category: .volume, factorToSI: 1.0))
+        list.append(UnitDefinition(symbol: "cm³", name: "Kubikzentimeter", category: .volume, factorToSI: 0.000001))
+        list.append(UnitDefinition(symbol: "mm³", name: "Kubikmillimeter", category: .volume, factorToSI: 1e-9))
+        list.append(UnitDefinition(symbol: "L", name: "Liter", category: .volume, factorToSI: 0.001))
+        list.append(UnitDefinition(symbol: "ml", name: "Milliliter", category: .volume, factorToSI: 0.000001))
+
+        // Dichte (SI: kg/m³)
+        list.append(UnitDefinition(symbol: "kg/m³", name: "Kilogramm pro Kubikmeter", category: .density, factorToSI: 1.0))
+        list.append(UnitDefinition(symbol: "g/cm³", name: "Gramm pro Kubikzentimeter", category: .density, factorToSI: 1000.0))
+        list.append(UnitDefinition(symbol: "g/L", name: "Gramm pro Liter", category: .density, factorToSI: 1.0))
+
+        // Zirkulation (SI: m²/s)
+        list.append(UnitDefinition(symbol: "m²/s", name: "Quadratmeter pro Sekunde", category: .circulation, factorToSI: 1.0))
+        list.append(UnitDefinition(symbol: "cm²/s", name: "Quadratzentimeter pro Sekunde", category: .circulation, factorToSI: 0.0001))
+
+        // Volumenstrom (SI: m³/s)
+        list.append(UnitDefinition(symbol: "m³/s", name: "Kubikmeter pro Sekunde", category: .flowRate, factorToSI: 1.0))
+        list.append(UnitDefinition(symbol: "L/s", name: "Liter pro Sekunde", category: .flowRate, factorToSI: 0.001))
+        list.append(UnitDefinition(symbol: "L/min", name: "Liter pro Minute", category: .flowRate, factorToSI: 0.001 / 60.0))
+        list.append(UnitDefinition(symbol: "m³/h", name: "Kubikmeter pro Stunde", category: .flowRate, factorToSI: 1.0 / 3600.0))
 
         // Dimensionslos / Reine Zahlen (SI: 1)
         list.append(UnitDefinition(symbol: "1", name: "Einheitenlos", category: .dimensionless, factorToSI: 1.0))

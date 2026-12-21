@@ -82,6 +82,18 @@ public struct ExpressionEvaluator: Sendable {
                 return log10(argVal)
             case .exp:
                 return exp(argVal)
+            case .asin:
+                if argVal < -1 || argVal > 1 {
+                    throw MathError.invalidFunctionArgument("asin(x) erfordert -1 <= x <= 1")
+                }
+                return asin(argVal)
+            case .acos:
+                if argVal < -1 || argVal > 1 {
+                    throw MathError.invalidFunctionArgument("acos(x) erfordert -1 <= x <= 1")
+                }
+                return acos(argVal)
+            case .atan:
+                return atan(argVal)
             }
         }
     }

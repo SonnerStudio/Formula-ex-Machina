@@ -162,7 +162,21 @@ public struct SymbolicIsolator: Sendable {
                     let invExp = MathNode.number(1.0 / n)
                     let nextEq = Equation(lhs: base, rhs: .power(base: right, exponent: invExp))
                     return (nextEq, "Potenzieren mit 1/\(n) auf beiden Seiten")
+                } else {
+                    let invExp = MathNode.fraction(numerator: .number(1), denominator: exponent)
+                    let nextEq = Equation(lhs: base, rhs: .power(base: right, exponent: invExp))
+                    return (nextEq, "Potenzieren mit 1/(\(exponent)) auf beiden Seiten")
                 }
+            } else if exponent.contains(symbol: target) && !base.contains(symbol: target) {
+                // A ^ B = R mit Zielvariable im Exponenten: B = ln(R) / ln(A)
+                let nextEq = Equation(
+                    lhs: exponent,
+                    rhs: .fraction(
+                        numerator: .function(name: .ln, argument: right),
+                        denominator: .function(name: .ln, argument: base)
+                    )
+                )
+                return (nextEq, "Logarithmieren auf beiden Seiten")
             }
 
         // 6. Quadratwurzel: sqrt(A) = R
@@ -170,6 +184,53 @@ public struct SymbolicIsolator: Sendable {
             if arg.contains(symbol: target) {
                 let nextEq = Equation(lhs: arg, rhs: .power(base: right, exponent: .number(2)))
                 return (nextEq, "Beidseitiges Quadrieren")
+            }
+
+        // 6b. Umkehrfunktionen: ln/exp, log10, sin/asin, cos/acos, tan/atan
+        case .function(.ln, let arg):
+            if arg.contains(symbol: target) {
+                let nextEq = Equation(lhs: arg, rhs: .function(name: .exp, argument: right))
+                return (nextEq, "Beidseitiges Exponenzieren (e^…)")
+            }
+        case .function(.exp, let arg):
+            if arg.contains(symbol: target) {
+                let nextEq = Equation(lhs: arg, rhs: .function(name: .ln, argument: right))
+                return (nextEq, "Beidseitiges Logarithmieren (ln)")
+            }
+        case .function(.log10, let arg):
+            if arg.contains(symbol: target) {
+                let nextEq = Equation(lhs: arg, rhs: .power(base: .number(10), exponent: right))
+                return (nextEq, "Beidseitiges Potenzieren mit 10^…")
+            }
+        case .function(.sin, let arg):
+            if arg.contains(symbol: target) {
+                let nextEq = Equation(lhs: arg, rhs: .function(name: .asin, argument: right))
+                return (nextEq, "Beidseitiges Anwenden von asin")
+            }
+        case .function(.cos, let arg):
+            if arg.contains(symbol: target) {
+                let nextEq = Equation(lhs: arg, rhs: .function(name: .acos, argument: right))
+                return (nextEq, "Beidseitiges Anwenden von acos")
+            }
+        case .function(.tan, let arg):
+            if arg.contains(symbol: target) {
+                let nextEq = Equation(lhs: arg, rhs: .function(name: .atan, argument: right))
+                return (nextEq, "Beidseitiges Anwenden von atan")
+            }
+        case .function(.asin, let arg):
+            if arg.contains(symbol: target) {
+                let nextEq = Equation(lhs: arg, rhs: .function(name: .sin, argument: right))
+                return (nextEq, "Beidseitiges Anwenden von sin")
+            }
+        case .function(.acos, let arg):
+            if arg.contains(symbol: target) {
+                let nextEq = Equation(lhs: arg, rhs: .function(name: .cos, argument: right))
+                return (nextEq, "Beidseitiges Anwenden von cos")
+            }
+        case .function(.atan, let arg):
+            if arg.contains(symbol: target) {
+                let nextEq = Equation(lhs: arg, rhs: .function(name: .tan, argument: right))
+                return (nextEq, "Beidseitiges Anwenden von tan")
             }
 
         // 7. Unäres Minus: -A = R

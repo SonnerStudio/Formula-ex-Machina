@@ -147,4 +147,68 @@ struct FormulaExMachinaKitTests {
         #expect(!AppVersion.build.isEmpty)
         #expect(AppVersion.fullDescription.contains(AppVersion.version))
     }
+
+    @Test("S-207: Eiformen und Wirbeltrichter im Katalog (96 Formeln)")
+    func testEggAndVortexFormulas() throws {
+        #expect(catalog.formulas.count == 96)
+        #expect(catalog.find(id: "math_egg_volume_narushin") != nil)
+        #expect(catalog.find(id: "phys_vortex_depth") != nil)
+        #expect(!catalog.search(query: "Ei").isEmpty)
+        #expect(!catalog.search(query: "Wirbel").isEmpty)
+
+        // Hühnerei 57 x 44 mm: Volumen nach Narushin = 58,10 cm³
+        let egg = catalog.find(id: "math_egg_volume_narushin")!
+        let eggOut = try service.calculate(
+            formula: egg, targetVariable: "V",
+            rawInputs: ["L": 57.0, "B": 44.0],
+            inputUnits: ["L": "mm", "B": "mm"], targetUnit: "cm³")
+        #expect(abs(eggOut.resultValue - 58.10) < 0.05)
+
+        // Eiform-Index = 77,19 %
+        let index = catalog.find(id: "math_egg_shape_index")!
+        let indexOut = try service.calculate(
+            formula: index, targetVariable: "I",
+            rawInputs: ["B": 44.0, "L": 57.0],
+            inputUnits: ["B": "mm", "L": "mm"], targetUnit: "%")
+        #expect(abs(indexOut.resultValue - 77.19) < 0.05)
+
+        // Ei-Oberfläche als Sphäroid (asin) = 73,10 cm²
+        let spheroid = catalog.find(id: "math_egg_surface_spheroid")!
+        let spheroidOut = try service.calculate(
+            formula: spheroid, targetVariable: "S",
+            rawInputs: ["a": 28.5, "b": 22.0, "e": 0.6357],
+            inputUnits: ["a": "mm", "b": "mm", "e": "1"], targetUnit: "cm²")
+        #expect(abs(spheroidOut.resultValue - 73.10) < 0.1)
+
+        // Eiprofil numerisch nach L auflösen (Variable kommt mehrfach vor)
+        let profile = catalog.find(id: "math_egg_profile_huegelschaeffer")!
+        let profileOut = try service.calculate(
+            formula: profile, targetVariable: "L",
+            rawInputs: ["y": 19.7783, "B": 44.0, "w": 3.0, "x": 10.0],
+            inputUnits: ["y": "mm", "B": "mm", "w": "mm", "x": "mm"], targetUnit: "mm")
+        #expect(abs(profileOut.resultValue - 57.0) < 0.1)
+
+        // Wirbeltrichter: Tiefe bei vmax = 2 m/s ist 0,408 m
+        let depth = catalog.find(id: "phys_vortex_depth")!
+        let depthOut = try service.calculate(
+            formula: depth, targetVariable: "H",
+            rawInputs: ["vmax": 2.0, "g": 9.81],
+            inputUnits: ["vmax": "m/s", "g": "m/s²"], targetUnit: "m")
+        #expect(abs(depthOut.resultValue - 0.4077) < 0.001)
+
+        // Zirkulation und Druckabfall
+        let circulation = catalog.find(id: "phys_vortex_circulation")!
+        let circOut = try service.calculate(
+            formula: circulation, targetVariable: "Gamma",
+            rawInputs: ["r": 0.05, "v": 2.0],
+            inputUnits: ["r": "m", "v": "m/s"], targetUnit: "m²/s")
+        #expect(abs(circOut.resultValue - 0.6283) < 0.001)
+
+        let pressure = catalog.find(id: "phys_vortex_pressure_drop")!
+        let pressureOut = try service.calculate(
+            formula: pressure, targetVariable: "dp",
+            rawInputs: ["rho": 1000.0, "vmax": 2.0],
+            inputUnits: ["rho": "kg/m³", "vmax": "m/s"], targetUnit: "Pa")
+        #expect(abs(pressureOut.resultValue - 4000.0) < 0.001)
+    }
 }

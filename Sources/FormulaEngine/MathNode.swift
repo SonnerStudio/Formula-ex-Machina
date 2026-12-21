@@ -26,6 +26,9 @@ public enum MathFunction: String, Sendable, Equatable, CaseIterable {
     case ln = "ln"
     case log10 = "log10"
     case exp = "exp"
+    case asin = "asin"
+    case acos = "acos"
+    case atan = "atan"
 }
 
 public indirect enum MathNode: Sendable, Equatable, CustomStringConvertible {

@@ -19,7 +19,8 @@ public struct FormulaCatalog: Sendable {
                     "Geometrie 3D (Körper)",
                     "Trigonometrie",
                     "Algebra & Analysis",
-                    "Statistik & Stochastik"
+                    "Statistik & Stochastik",
+                    "Eiformen & Ovoide"
                 ]
             ),
             FormulaCategoryItem(
@@ -34,7 +35,8 @@ public struct FormulaCatalog: Sendable {
                     "Optik & Strahlung",
                     "Thermodynamik & Wärme",
                     "Elektromagnetismus & Felder",
-                    "Relativität & Quantenphysik"
+                    "Relativität & Quantenphysik",
+                    "Strömung & Wirbel"
                 ]
             ),
             FormulaCategoryItem(
@@ -1323,6 +1325,304 @@ public struct FormulaCatalog: Sendable {
                 FormulaVariable(symbol: "S0", name: "Darlehensbetrag S0", defaultUnit: "€", unitCategory: .dimensionless),
                 FormulaVariable(symbol: "i", name: "Zinssatz i (z. B. 0.04)", defaultUnit: "1", unitCategory: .dimensionless),
                 FormulaVariable(symbol: "n", name: "Laufzeit n Jahre", defaultUnit: "a", unitCategory: .dimensionless)
+            ]
+        ))
+
+        // ==========================================
+        // NEU (2026-12-21): EIFORMEN & WIRBELTRICHTER
+        // Dieselben 18 Formeln wie in der Android-Version.
+        // ==========================================
+
+
+        list.append(FormulaItem(
+            id: "math_egg_shape_index",
+            name: "Eiform-Index (Shape Index)",
+            category: "Mathematik",
+            subcategory: "Eiformen & Ovoide",
+            rawEquation: "I = 100 * B / L",
+            latex: #"I = 100 \cdot \frac{B}{L} \; [\%]"#,
+            description: "Verhältnis von maximaler Eibreite B zu Eilänge L in Prozent. Typische Hühnereier liegen bei etwa 74 bis 78 %; kleinere Werte bedeuten länglichere, größere rundere Eier.",
+            variables: [
+                FormulaVariable(symbol: "I", name: "Eiform-Index", defaultUnit: "%", unitCategory: .dimensionless),
+                FormulaVariable(symbol: "B", name: "Maximale Eibreite", defaultUnit: "mm", unitCategory: .length),
+                FormulaVariable(symbol: "L", name: "Eilänge", defaultUnit: "mm", unitCategory: .length)
+            ]
+        ))
+
+
+        list.append(FormulaItem(
+            id: "math_egg_profile_huegelschaeffer",
+            name: "Eiprofil nach Hügelschäffer (Ovoid)",
+            category: "Mathematik",
+            subcategory: "Eiformen & Ovoide",
+            rawEquation: "y = (B / 2) * sqrt((L^2 - 4 * x^2) / (L^2 + 8 * w * x + 4 * w^2))",
+            latex: #"y = \pm\frac{B}{2}\sqrt{\frac{L^2-4x^2}{L^2+8wx+4w^2}}"#,
+            description: "Halbe Eibreite y an der Stelle x auf der Längsachse (x = 0 in der Mitte, positiv zur Spitze). w ist die Verschiebung der breitesten Stelle aus der Mitte. Für w = 0 entsteht eine Ellipse, für L = B ein Kreis. Gültig für -L/2 bis +L/2.",
+            variables: [
+                FormulaVariable(symbol: "y", name: "Halbe Eibreite an der Stelle x", defaultUnit: "mm", unitCategory: .length),
+                FormulaVariable(symbol: "B", name: "Maximale Eibreite", defaultUnit: "mm", unitCategory: .length),
+                FormulaVariable(symbol: "L", name: "Eilänge", defaultUnit: "mm", unitCategory: .length),
+                FormulaVariable(symbol: "w", name: "Verschiebung der breitesten Stelle", defaultUnit: "mm", unitCategory: .length),
+                FormulaVariable(symbol: "x", name: "Position auf der Längsachse", defaultUnit: "mm", unitCategory: .length)
+            ]
+        ))
+
+
+        list.append(FormulaItem(
+            id: "math_egg_volume_ellipsoid",
+            name: "Eivolumen (Rotationsellipsoid)",
+            category: "Mathematik",
+            subcategory: "Eiformen & Ovoide",
+            rawEquation: "V = 3.1415926536 * L * B^2 / 6",
+            latex: #"V = \frac{\pi}{6} \cdot L \cdot B^2"#,
+            description: "Volumen der Eiform als gestrecktes Rotationsellipsoid mit Länge L und maximaler Breite B. Gute geometrische Näherung für ovale Eier.",
+            variables: [
+                FormulaVariable(symbol: "V", name: "Eivolumen", defaultUnit: "mm³", unitCategory: .volume),
+                FormulaVariable(symbol: "L", name: "Eilänge", defaultUnit: "mm", unitCategory: .length),
+                FormulaVariable(symbol: "B", name: "Maximale Eibreite", defaultUnit: "mm", unitCategory: .length)
+            ]
+        ))
+
+
+        list.append(FormulaItem(
+            id: "math_egg_volume_narushin",
+            name: "Eivolumen nach Narushin (empirisch)",
+            category: "Mathematik",
+            subcategory: "Eiformen & Ovoide",
+            rawEquation: "V = (0.6057 - 0.0018 * B) * L * B^2",
+            latex: #"V = (0{,}6057 - 0{,}0018\,B) \cdot L \cdot B^2"#,
+            description: "Empirische Volumenformel nach Narushin (2005) für Hühnereier. L und B werden in Millimetern eingesetzt, V ergibt sich in Kubikmillimetern (1000 mm³ = 1 cm³).",
+            variables: [
+                FormulaVariable(symbol: "V", name: "Eivolumen", defaultUnit: "mm³", unitCategory: .volume),
+                FormulaVariable(symbol: "L", name: "Eilänge", defaultUnit: "mm", unitCategory: .length),
+                FormulaVariable(symbol: "B", name: "Maximale Eibreite", defaultUnit: "mm", unitCategory: .length)
+            ]
+        ))
+
+
+        list.append(FormulaItem(
+            id: "math_egg_surface_narushin",
+            name: "Ei-Oberfläche nach Narushin (empirisch)",
+            category: "Mathematik",
+            subcategory: "Eiformen & Ovoide",
+            rawEquation: "S = (3.155 - 0.0136 * L + 0.0115 * B) * L * B",
+            latex: #"S = (3{,}155 - 0{,}0136\,L + 0{,}0115\,B) \cdot L \cdot B"#,
+            description: "Empirische Schalenoberfläche nach Narushin (2005) für Hühnereier. L und B werden in Millimetern eingesetzt, S ergibt sich in Quadratmillimetern (100 mm² = 1 cm²).",
+            variables: [
+                FormulaVariable(symbol: "S", name: "Ei-Oberfläche", defaultUnit: "mm²", unitCategory: .area),
+                FormulaVariable(symbol: "L", name: "Eilänge", defaultUnit: "mm", unitCategory: .length),
+                FormulaVariable(symbol: "B", name: "Maximale Eibreite", defaultUnit: "mm", unitCategory: .length)
+            ]
+        ))
+
+
+        list.append(FormulaItem(
+            id: "math_egg_surface_spheroid",
+            name: "Ei-Oberfläche (gestrecktes Sphäroid)",
+            category: "Mathematik",
+            subcategory: "Eiformen & Ovoide",
+            rawEquation: "S = 2 * 3.1415926536 * b^2 + 2 * 3.1415926536 * a * b * asin(e) / e",
+            latex: #"S = 2\pi b^2 + 2\pi a b \,\frac{\arcsin e}{e}"#,
+            description: "Oberfläche der Eiform als gestrecktes Sphäroid mit Halbachsen a = L/2 und b = B/2 sowie Exzentrizität e. Für e gegen 0 geht die Formel in die Kugeloberfläche über.",
+            variables: [
+                FormulaVariable(symbol: "S", name: "Ei-Oberfläche", defaultUnit: "mm²", unitCategory: .area),
+                FormulaVariable(symbol: "a", name: "Große Halbachse (L/2)", defaultUnit: "mm", unitCategory: .length),
+                FormulaVariable(symbol: "b", name: "Kleine Halbachse (B/2)", defaultUnit: "mm", unitCategory: .length),
+                FormulaVariable(symbol: "e", name: "Exzentrizität", defaultUnit: "1", unitCategory: .dimensionless)
+            ]
+        ))
+
+
+        list.append(FormulaItem(
+            id: "math_egg_eccentricity",
+            name: "Exzentrizität der Eiform",
+            category: "Mathematik",
+            subcategory: "Eiformen & Ovoide",
+            rawEquation: "e = sqrt(1 - B^2 / L^2)",
+            latex: #"e = \sqrt{1 - \frac{B^2}{L^2}}"#,
+            description: "Numerische Exzentrizität der Eiform aus Breite B und Länge L. e = 0 bedeutet Kugelform, Werte nahe 1 bedeuten sehr länglich.",
+            variables: [
+                FormulaVariable(symbol: "e", name: "Exzentrizität", defaultUnit: "1", unitCategory: .dimensionless),
+                FormulaVariable(symbol: "B", name: "Maximale Eibreite", defaultUnit: "mm", unitCategory: .length),
+                FormulaVariable(symbol: "L", name: "Eilänge", defaultUnit: "mm", unitCategory: .length)
+            ]
+        ))
+
+
+        list.append(FormulaItem(
+            id: "math_egg_mass",
+            name: "Eimasse aus Volumen und Dichte",
+            category: "Mathematik",
+            subcategory: "Eiformen & Ovoide",
+            rawEquation: "m = rho * V",
+            latex: #"m = \rho \cdot V"#,
+            description: "Masse des Eis aus seinem Volumen und seiner mittleren Dichte. Hühnereier haben eine Dichte von etwa 1,03 bis 1,09 g/cm³.",
+            variables: [
+                FormulaVariable(symbol: "m", name: "Eimasse", defaultUnit: "g", unitCategory: .mass),
+                FormulaVariable(symbol: "rho", name: "Mittlere Eidichte", defaultUnit: "g/cm³", unitCategory: .density),
+                FormulaVariable(symbol: "V", name: "Eivolumen", defaultUnit: "cm³", unitCategory: .volume)
+            ]
+        ))
+
+
+        list.append(FormulaItem(
+            id: "phys_vortex_circulation",
+            name: "Wirbel: Zirkulation",
+            category: "Physik",
+            subcategory: "Strömung & Wirbel",
+            rawEquation: "Gamma = 2 * 3.1415926536 * r * v",
+            latex: #"\Gamma = 2\pi r v"#,
+            description: "Zirkulation Gamma eines Wirbels aus Radius r und Tangentialgeschwindigkeit v. Sie misst die Stärke des Wirbeltrichters und bleibt im freien Wirbel konstant.",
+            variables: [
+                FormulaVariable(symbol: "Gamma", name: "Zirkulation", defaultUnit: "m²/s", unitCategory: .circulation),
+                FormulaVariable(symbol: "r", name: "Radius", defaultUnit: "m", unitCategory: .length),
+                FormulaVariable(symbol: "v", name: "Tangentialgeschwindigkeit", defaultUnit: "m/s", unitCategory: .velocity)
+            ]
+        ))
+
+
+        list.append(FormulaItem(
+            id: "phys_vortex_velocity_free",
+            name: "Wirbeltrichter: Geschwindigkeit außen (freier Wirbel)",
+            category: "Physik",
+            subcategory: "Strömung & Wirbel",
+            rawEquation: "v = Gamma / (2 * 3.1415926536 * r)",
+            latex: #"v(r) = \frac{\Gamma}{2\pi r}"#,
+            description: "Tangentialgeschwindigkeit außerhalb des Wirbelkerns. Sie fällt umgekehrt proportional zum Radius r ab, wie bei einem Strudel oder Tornado außerhalb des Kerns.",
+            variables: [
+                FormulaVariable(symbol: "v", name: "Tangentialgeschwindigkeit", defaultUnit: "m/s", unitCategory: .velocity),
+                FormulaVariable(symbol: "Gamma", name: "Zirkulation", defaultUnit: "m²/s", unitCategory: .circulation),
+                FormulaVariable(symbol: "r", name: "Radius", defaultUnit: "m", unitCategory: .length)
+            ]
+        ))
+
+
+        list.append(FormulaItem(
+            id: "phys_vortex_velocity_core",
+            name: "Wirbeltrichter: Geschwindigkeit im Kern (Rankine)",
+            category: "Physik",
+            subcategory: "Strömung & Wirbel",
+            rawEquation: "v = vmax * r / rc",
+            latex: #"v(r) = v_{max} \cdot \frac{r}{r_c}"#,
+            description: "Im Kern des Rankine-Wirbels rotiert die Flüssigkeit wie ein Festkörper: Die Geschwindigkeit wächst linear mit dem Radius r bis vmax am Kernrand rc.",
+            variables: [
+                FormulaVariable(symbol: "v", name: "Tangentialgeschwindigkeit", defaultUnit: "m/s", unitCategory: .velocity),
+                FormulaVariable(symbol: "vmax", name: "Maximale Geschwindigkeit am Kernrand", defaultUnit: "m/s", unitCategory: .velocity),
+                FormulaVariable(symbol: "r", name: "Radius", defaultUnit: "m", unitCategory: .length),
+                FormulaVariable(symbol: "rc", name: "Kernradius", defaultUnit: "m", unitCategory: .length)
+            ]
+        ))
+
+
+        list.append(FormulaItem(
+            id: "phys_vortex_vmax",
+            name: "Wirbeltrichter: Maximale Geschwindigkeit am Kernrand",
+            category: "Physik",
+            subcategory: "Strömung & Wirbel",
+            rawEquation: "vmax = Gamma / (2 * 3.1415926536 * rc)",
+            latex: #"v_{max} = \frac{\Gamma}{2\pi r_c}"#,
+            description: "Höchste Tangentialgeschwindigkeit des Wirbeltrichters, erreicht am Kernradius rc. Aus ihr folgen Trichtertiefe und Druckabfall.",
+            variables: [
+                FormulaVariable(symbol: "vmax", name: "Maximale Geschwindigkeit am Kernrand", defaultUnit: "m/s", unitCategory: .velocity),
+                FormulaVariable(symbol: "Gamma", name: "Zirkulation", defaultUnit: "m²/s", unitCategory: .circulation),
+                FormulaVariable(symbol: "rc", name: "Kernradius", defaultUnit: "m", unitCategory: .length)
+            ]
+        ))
+
+
+        list.append(FormulaItem(
+            id: "phys_vortex_profile",
+            name: "Wirbeltrichter: Trichterprofil der Oberfläche",
+            category: "Physik",
+            subcategory: "Strömung & Wirbel",
+            rawEquation: "h = Gamma^2 / (8 * 3.1415926536^2 * g * r^2)",
+            latex: #"h(r) = \frac{\Gamma^2}{8\pi^2 g r^2}"#,
+            description: "Absenkung h der freien Oberfläche gegenüber dem fernen Niveau im Abstand r von der Wirbelachse (außerhalb des Kerns). So entsteht die hyperbolische Trichterform des Strudels.",
+            variables: [
+                FormulaVariable(symbol: "h", name: "Oberflächenabsenkung", defaultUnit: "m", unitCategory: .length),
+                FormulaVariable(symbol: "Gamma", name: "Zirkulation", defaultUnit: "m²/s", unitCategory: .circulation),
+                FormulaVariable(symbol: "g", name: "Erdbeschleunigung", defaultUnit: "m/s²", unitCategory: .acceleration),
+                FormulaVariable(symbol: "r", name: "Radius", defaultUnit: "m", unitCategory: .length)
+            ]
+        ))
+
+
+        list.append(FormulaItem(
+            id: "phys_vortex_depth",
+            name: "Wirbeltrichter: Trichtertiefe im Zentrum",
+            category: "Physik",
+            subcategory: "Strömung & Wirbel",
+            rawEquation: "H = vmax^2 / g",
+            latex: #"H = \frac{v_{max}^2}{g}"#,
+            description: "Gesamte Tiefe des Rankine-Wirbeltrichters unter dem fernen Niveau. Die eine Hälfte der Tiefe entsteht im Kern, die andere außerhalb. Verdoppelte Geschwindigkeit ergibt vierfache Tiefe.",
+            variables: [
+                FormulaVariable(symbol: "H", name: "Trichtertiefe", defaultUnit: "m", unitCategory: .length),
+                FormulaVariable(symbol: "vmax", name: "Maximale Geschwindigkeit am Kernrand", defaultUnit: "m/s", unitCategory: .velocity),
+                FormulaVariable(symbol: "g", name: "Erdbeschleunigung", defaultUnit: "m/s²", unitCategory: .acceleration)
+            ]
+        ))
+
+
+        list.append(FormulaItem(
+            id: "phys_vortex_pressure_drop",
+            name: "Wirbeltrichter: Druckabfall im Zentrum",
+            category: "Physik",
+            subcategory: "Strömung & Wirbel",
+            rawEquation: "dp = rho * vmax^2",
+            latex: #"\Delta p = \rho \cdot v_{max}^2"#,
+            description: "Druckdifferenz zwischen fernem Niveau und Wirbelachse im Rankine-Wirbel. Sie erklärt die Sogwirkung von Strudeln und Tornados.",
+            variables: [
+                FormulaVariable(symbol: "dp", name: "Druckabfall", defaultUnit: "Pa", unitCategory: .pressure),
+                FormulaVariable(symbol: "rho", name: "Dichte der Flüssigkeit", defaultUnit: "kg/m³", unitCategory: .density),
+                FormulaVariable(symbol: "vmax", name: "Maximale Geschwindigkeit am Kernrand", defaultUnit: "m/s", unitCategory: .velocity)
+            ]
+        ))
+
+
+        list.append(FormulaItem(
+            id: "phys_vortex_torricelli",
+            name: "Ausflussgeschwindigkeit (Torricelli)",
+            category: "Physik",
+            subcategory: "Strömung & Wirbel",
+            rawEquation: "v = sqrt(2 * g * h)",
+            latex: #"v = \sqrt{2 g h}"#,
+            description: "Geschwindigkeit, mit der Flüssigkeit aus einer Öffnung in der Tiefe h unter der Oberfläche ausströmt. Grundlage der Abfluss- und Strudelberechnung im Becken.",
+            variables: [
+                FormulaVariable(symbol: "v", name: "Ausflussgeschwindigkeit", defaultUnit: "m/s", unitCategory: .velocity),
+                FormulaVariable(symbol: "g", name: "Erdbeschleunigung", defaultUnit: "m/s²", unitCategory: .acceleration),
+                FormulaVariable(symbol: "h", name: "Tiefe der Öffnung", defaultUnit: "m", unitCategory: .length)
+            ]
+        ))
+
+
+        list.append(FormulaItem(
+            id: "phys_vortex_flow_rate",
+            name: "Volumenstrom durch eine Öffnung",
+            category: "Physik",
+            subcategory: "Strömung & Wirbel",
+            rawEquation: "Q = A * v",
+            latex: #"Q = A \cdot v"#,
+            description: "Volumenstrom Q aus Öffnungsquerschnitt A und Strömungsgeschwindigkeit v, etwa am Abfluss eines Wirbeltrichters.",
+            variables: [
+                FormulaVariable(symbol: "Q", name: "Volumenstrom", defaultUnit: "m³/s", unitCategory: .flowRate),
+                FormulaVariable(symbol: "A", name: "Öffnungsquerschnitt", defaultUnit: "m²", unitCategory: .area),
+                FormulaVariable(symbol: "v", name: "Strömungsgeschwindigkeit", defaultUnit: "m/s", unitCategory: .velocity)
+            ]
+        ))
+
+
+        list.append(FormulaItem(
+            id: "phys_vortex_funnel_volume",
+            name: "Wirbeltrichter: Trichtervolumen (Kegelnäherung)",
+            category: "Physik",
+            subcategory: "Strömung & Wirbel",
+            rawEquation: "V = 3.1415926536 * R^2 * H / 3",
+            latex: #"V = \frac{1}{3}\pi R^2 H"#,
+            description: "Volumen des Lufttrichters näherungsweise als Kegel mit Oberflächenradius R und Tiefe H.",
+            variables: [
+                FormulaVariable(symbol: "V", name: "Trichtervolumen", defaultUnit: "m³", unitCategory: .volume),
+                FormulaVariable(symbol: "R", name: "Trichterradius an der Oberfläche", defaultUnit: "m", unitCategory: .length),
+                FormulaVariable(symbol: "H", name: "Trichtertiefe", defaultUnit: "m", unitCategory: .length)
             ]
         ))
 

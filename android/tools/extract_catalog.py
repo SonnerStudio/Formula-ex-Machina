@@ -106,7 +106,17 @@ for add in additions["categories_add"]:
     for cat in categories:
         if cat["name"] == add["category"] and add["subcategory"] not in cat["subcategories"]:
             cat["subcategories"].append(add["subcategory"])
-formulas.extend(additions["formulas"])
+existing_ids = {f["id"] for f in formulas}
+# Seit 2026-12-21 stehen die neuen Formeln auch im Swift-Katalog;
+# dann nur Beispielwerte und englische Texte aus der JSON ergaenzen.
+by_id = {f["id"]: f for f in formulas}
+for add_f in additions["formulas"]:
+    if add_f["id"] in by_id:
+        target = by_id[add_f["id"]]
+        for key in ("examples", "name_en", "description_en"):
+            if key in add_f and key not in target:
+                target[key] = add_f[key]
+formulas.extend(f for f in additions["formulas"] if f["id"] not in existing_ids)
 
 # ---------------------------------------------------------------- Sprachen
 lang_src = read("Sources/FormulaExMachinaKit/Languages.swift")
