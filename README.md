@@ -87,6 +87,23 @@ cd "Formula-ex-Machina"
 swift test
 ```
 
+## 📱 Neu: Android-Version (Smartphones & Tablets)
+
+**Formula ex Machina gibt es jetzt auch für Android-Geräte.** Die native Android-App (Version 0.1.0) bringt den kompletten Formelkatalog aufs Smartphone und Tablet – auf dem Tablet zweispaltig wie auf dem Mac, komplett offline und ohne Konto.
+
+- **96 Formeln** in 9 Fachbereichen, darunter neu: **Eiformen** (Formindex, Hügelschäffer-Profil, Volumen und Oberfläche nach Narushin, Exzentrizität, Masse) und **Wirbeltrichter** (Zirkulation, Rankine-Kern, Trichterprofil und -tiefe, Druckabfall, Torricelli)
+- Jede Formel nach jeder Variablen umstellbar, mit Schritt-für-Schritt-Lösungsweg
+- Suche, Favoriten, Einheitenwahl, **130 Sprachen** mit Flaggen, Hell-/Dunkelmodus
+- Eikontur und Wirbeltrichter-Profil werden live aus den Eingabewerten gezeichnet
+
+### Download
+
+Die installierbare APK liegt im Release **[android-v0.1.0](https://github.com/SonnerStudio/Formula-ex-Machina/releases/tag/android-v0.1.0)** als `FormulaExMachina-Android.apk` bereit (Android 8.0 oder neuer). Beim ersten Installieren fragt Android einmalig nach der Erlaubnis, Apps aus dieser Quelle zu installieren.
+
+### Android-Quellcode
+
+Der vollständige Android-Quellcode liegt im Ordner [`android/`](android/) – reines Java ohne Gradle/AndroidX, mit eigener Formel-Engine (Port der Swift-Engine), Katalog-Generator aus den Swift-Quellen und Rechen-Tests. Bauanleitung: [`android/README.md`](android/README.md).
+
 ## 🔄 Update-System (SternenMeister-Methode)
 Formula ex Machina verfügt über dieselbe bewährte Update-Technik wie *SternenMeister - Zeitmeister 24*. Ein Klick auf das Update-Symbol in der Toolbar oder die Ausführung von `./update.sh` synchronisiert das Repository direkt mit GitHub und dem lokalen zentralen Git-Archiv und baut die App nahtlos neu:
 
